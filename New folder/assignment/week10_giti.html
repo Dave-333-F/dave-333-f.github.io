@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Git and GitHub | Floraish</title>
-<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../../style.css">
 </head>
 <body>
 <header>
-  <a class="brand" href="../../index.html"><img class="brand-leaf" src="../Images/floraish-leaf-left.png" alt=""><span>Floraish</span><img class="brand-leaf" src="../Images/floraish-leaf-right.png" alt=""></a>
+  <a class="brand" href="../../index.html"><img class="brand-leaf" src="../../Images/floraish-leaf-left.png" alt=""><span>Floraish</span><img class="brand-leaf" src="../../Images/floraish-leaf-right.png" alt=""></a>
   <button class="menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-menu" onclick="const menu = document.querySelector('#site-menu'); const open = this.getAttribute('aria-expanded') !== 'true'; this.setAttribute('aria-expanded', open); menu.classList.toggle('open', open)">Menu</button>
   <nav class="menu" id="site-menu">
     <a href="../../index.html">Home</a>
@@ -45,9 +45,13 @@ git log --oneline</code></pre>
 
   <h2>SSH authentication</h2>
   <p>I use SSH to authenticate Git operations with GitHub. If I need to create
-     a key on a new computer, I can generate an Ed25519 key pair. The email
-     below is a placeholder for my GitHub email address.</p>
-  <pre><code>ssh-keygen -t ed25519 -C "floraishimwe333@example.com"</code></pre>
+     a key on a new computer, I can generate an Ed25519 key pair. The command
+     below uses the email address shown in my key-generation screenshot.</p>
+  <pre><code>ssh-keygen -t ed25519 -C "floraishimwe333@gmail.com"</code></pre>
+  <figure>
+    <img src="../../Images/ssh-key-generation.png" alt="Terminal output confirming an Ed25519 SSH key pair was generated" loading="lazy" decoding="async">
+    <figcaption>The terminal confirms that the Ed25519 key pair was generated. Keep the private key secure and never commit it to the repository.</figcaption>
+  </figure>
   <p>On Windows PowerShell, this command displays the public key so it can be
      added under GitHub Settings → SSH and GPG keys:</p>
   <pre><code>Get-Content "$env:USERPROFILE\.ssh\id_ed25519.pub"</code></pre>
@@ -63,7 +67,7 @@ git log --oneline</code></pre>
   <pre><code>git clone git@github.com:Dave-333-F/dave-333-f.github.io.git
 cd dave-333-f.github.io</code></pre>
   <figure>
-    <img src="../Images/git-ssh-code.jpeg" alt="VS Code showing the Git and SSH section of the GitHub page" loading="lazy" decoding="async">
+    <img src="../../Images/git-ssh-code.jpeg" alt="VS Code showing the Git and SSH section of the GitHub page" loading="lazy" decoding="async">
     <figcaption>The Git and SSH commands documented in this page, open in VS Code.</figcaption>
   </figure>
 

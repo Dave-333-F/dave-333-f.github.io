@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building this website | Floraish</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img class="brand-leaf" src="Images/floraish-leaf-left.png" alt=""><span>Floraish</span><img class="brand-leaf" src="Images/floraish-leaf-right.png" alt=""></a>
+  <button class="menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-menu" onclick="const menu = document.querySelector('#site-menu'); const open = this.getAttribute('aria-expanded') !== 'true'; this.setAttribute('aria-expanded', open); menu.classList.toggle('open', open)">Menu</button>
+  <nav class="menu" id="site-menu">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="assignment/week10_giti.html">Git &amp; GitHub</a>
+    <a href="assignment/week01_editor.html">Code editor</a>
+    <a class="cur" href="week02_website.html">Building this site</a>
+    <a href="public_speaking.html">Public speaking</a>
+  </nav>
+</header>
+<main>
+  <h1>Task 3: Building this website</h1>
+  <p class="lede">How I put the site together and published it on GitHub Pages.</p>
+
+  <h2>The assignment</h2>
+  <p>Build all six required pages with a menu that links them, publish the
+     site with GitHub Pages, keep the images under 300 kB and write down
+     how I did it.</p>
+
+  <h2>What I did</h2>
+  <h3>1. Decided to write HTML and CSS by hand</h3>
+  <p>I could have used a template or MkDocs, but I wanted to see what was
+     actually happening. Writing it by hand also means the files are small
+     and I can copy the same structure into next week's assignment.</p>
+
+  <h3>2. Made the folder structure</h3>
+  <pre><code>Floraish/
+  index.html
+  about.html
+  public_speaking.html
+  week02_website.html
+  style.css
+  Images/
+    flora.jpg.jpeg
+  assignment/
+    week01_editor.html
+    week10_giti.html</code></pre>
+  <p>The links use the same file and folder names as the site, so they open
+     the right page from any section.</p>
+
+  <h3>3. Wrote the first page</h3>
+  <p>I started with index.html. I copied the header with the menu into every
+     page first, then filled in the content under it. That way the menu was
+     already working before I wrote anything else.</p>
+  <figure>
+    <img src="Images/website-code.jpeg" alt="VS Code showing the Building this Website page HTML" loading="lazy" decoding="async">
+    <figcaption>The website-building page source open in VS Code.</figcaption>
+  </figure>
+
+  <h3>4. Added the styling</h3>
+  <p>One style.css file is shared by every page. The important bits:</p>
+  <pre><code>body { max-width: 800px; margin: 0 auto; font-family: Arial, sans-serif; }
+img { max-width: 100%; height: auto; }</code></pre>
+  <figure>
+    <img src="Images/website-css-variables.jpeg" alt="VS Code showing the Floraish stylesheet color variables" loading="lazy" decoding="async">
+    <figcaption>Color variables and base styles in style.css.</figcaption>
+  </figure>
+  <figure>
+    <img src="Images/website-css-layout.jpeg" alt="VS Code showing the beginning of the Floraish stylesheet" loading="lazy" decoding="async">
+    <figcaption>The stylesheet's reset and base layout rules in VS Code.</figcaption>
+  </figure>
+
+  <h3>5. Published it</h3>
+  <ol>
+    <li>Pushed all the files to GitHub.</li>
+    <li>Opened the repository and went to Settings → Pages.</li>
+    <li>Chose Deploy from a branch, then main, then / (root), and saved.</li>
+    <li>Waited about a minute and opened yourusername.github.io — it was live.</li>
+  </ol>
+
+  <h3>6. Resized my images</h3>
+  <p>Photos from my phone were 3–4 MB each, way too big. I used GIMP to
+     scale them to about 1000 px wide and exported as JPEG at quality 80.
+     Now they are around 20–50 kB.</p>
+
+  <h2>Problems and how I solved them</h2>
+  <div class="box">
+    <b>The page gave me a 404</b>
+    <p>I turned on GitHub Pages before I had pushed index.html. Once I pushed
+       the file and waited a minute it worked. The lesson: push first, then
+       turn on Pages.</p>
+  </div>
+  <div class="box">
+    <b>Images were broken inside the assignments folder</b>
+    <p>Pages in a subfolder need ../ at the start of the path. So
+       images/me.jpg became ../images/me.jpg. I fixed every one.</p>
+  </div>
+
+  <h2>What I learned</h2>
+  <p>A website is just files in a folder. GitHub Pages shows whatever is in
+     the repository root. The hardest part was remembering that links inside
+     a subfolder have to point one level up.</p>
+
+  <h2>Group review feedback</h2>
+  <p><b>What my teammates said:</b> (write this after the review — for
+     example, "A said the Git page was clear but missing the ssh -T test
+     command. B said my screenshots needed captions.")</p>
+  <p><b>What I changed:</b> (for example, "I added the ssh -T step to the
+     Git page and put a caption under every image.")</p>
+
+  <h2>What I would improve next</h2>
+  <ul>
+    <li>Add dark mode.</li>
+    <li>Add a small search box.</li>
+    <li>Make a script that shrinks all images before I commit them.</li>
+  </ul>
+
+  <h2>Files and references</h2>
+  <ul>
+    <li><a href="https://docs.github.com/en/pages">GitHub Pages documentation</a></li>
+    <li><a href="https://developer.mozilla.org/en-US/docs/Web/HTML">MDN HTML reference</a></li>
+    <li>HTML Basics tutorial from the course</li>
+  </ul>
+</main>
+<footer>&copy; 2026 Floraish</footer>
+</body>
+</html>

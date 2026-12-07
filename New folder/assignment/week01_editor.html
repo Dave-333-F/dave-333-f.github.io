@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Code Editor | Floraish</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html"><img class="brand-leaf" src="../Images/floraish-leaf-left.png" alt=""><span>Floraish</span><img class="brand-leaf" src="../Images/floraish-leaf-right.png" alt=""></a>
+  <button class="menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-menu" onclick="const menu = document.querySelector('#site-menu'); const open = this.getAttribute('aria-expanded') !== 'true'; this.setAttribute('aria-expanded', open); menu.classList.toggle('open', open)">Menu</button>
+  <nav class="menu" id="site-menu">
+    <a href="../index.html">Home</a>
+    <a href="../about.html">About</a>
+    <a href="week10_giti.html">Git &amp; GitHub</a>
+    <a class="cur" href="week01_editor.html">Code editor</a>
+    <a href="../week02_website.html">Building this site</a>
+    <a href="../public_speaking.html">Public speaking</a>
+  </nav>
+</header>
+<main>
+  <h1>VS Code in my Computer Engineering workflow</h1>
+  <p class="lede">I use VS Code to work with code and project files, preview this website, and manage changes with Git.</p>
+
+  <h2>My workspace</h2>
+  <p>I open the project folder in VS Code so the files, integrated terminal,
+     extensions, and source-control tools are available in one workspace.
+     The same setup supports different kinds of programming work; the
+     language-specific tools depend on the project.</p>
+  <figure>
+    <img src="../Images/editor-code.jpeg" alt="VS Code showing the Code Editor page HTML" loading="lazy" decoding="async">
+    <figcaption>The Code Editor page source open in VS Code.</figcaption>
+  </figure>
+
+  <h2>Tools I use</h2>
+  <table>
+    <thead>
+      <tr><th>Tool</th><th>How I use it</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Integrated terminal</td><td>Run commands in the project folder without leaving the editor.</td></tr>
+      <tr><td>Source Control</td><td>Review changed files, create commits, and sync with the GitHub remote.</td></tr>
+      <tr><td>Live Server</td><td>Preview the website in a browser and refresh it when I save changes.</td></tr>
+      <tr><td>Prettier</td><td>Format HTML and CSS consistently when I run the formatter.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>My workflow</h2>
+  <ol>
+    <li>Open the project folder and edit the relevant files.</li>
+    <li>Preview website changes with Live Server.</li>
+    <li>Format the files with Prettier and review the changes.</li>
+    <li>Use Source Control or the integrated terminal to commit and sync the work.</li>
+  </ol>
+
+  <h3>Example Git commands</h3>
+  <p>The integrated terminal can run the same Git workflow as the GitHub page.
+     I check the status before staging changes and pushing a commit:</p>
+  <pre><code>git status
+git add .
+git commit -m "Update website"
+git push</code></pre>
+
+  <h2>Why this setup is useful for Computer Engineering</h2>
+  <p>Keeping editing, terminal commands, previewing, and version control
+     together makes it easier to organize project files and track changes.
+     I can use this workflow for this website and adapt the editor tools to
+     the requirements of other Computer Engineering projects.</p>
+
+  <h2>References</h2>
+  <ul>
+    <li><a href="https://code.visualstudio.com/docs">VS Code documentation</a></li>
+    <li><a href="https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer">Live Server extension</a></li>
+    <li><a href="https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode">Prettier extension</a></li>
+  </ul>
+</main>
+<footer>&copy; 2026 Floraish</footer>
+</body>
+</html>

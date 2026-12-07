@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home | Floraish</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="index.html"><img class="brand-leaf" src="Images/floraish-leaf-left.png" alt=""><span>Floraish</span><img class="brand-leaf" src="Images/floraish-leaf-right.png" alt=""></a>
+  <button class="menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-menu" onclick="const menu = document.querySelector('#site-menu'); const open = this.getAttribute('aria-expanded') !== 'true'; this.setAttribute('aria-expanded', open); menu.classList.toggle('open', open)">Menu</button>
+  <nav class="menu" id="site-menu">
+    <a class="cur" href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="assignment/week10_giti.html">Git &amp; GitHub</a>
+    <a href="assignment/week01_editor.html">Code editor</a>
+    <a href="week02_website.html">Building this site</a>
+    <a href="public_speaking.html">Public speaking</a>
+  </nav>
+</header>
+<main>
+  <section class="intro">
+    <div class="intro-copy">
+      <h1>Hi, I'm Flora</h1>
+      <p class="lede">I am pursuing a bachelor's degree in Computer Engineering at the University of Rwanda.</p>
+      <p>I studied MCE in high school and have also taken online courses in cybersecurity. I have always been curious about how things work, and I want to learn how to build and design websites, web applications, and other technology.</p>
+      <p>I enjoy music, coding, dancing, fixing things, and exploring new technologies. I value collaboration, learning quickly, and problem-solving, and I am developing my web design and programming skills. I am proficient in English and have basic German.</p>
+      <p>My goal is to build practical skills in software development and systems design and grow into a computer engineer who can contribute to useful technology projects.</p>
+    </div>
+    <img class="portrait" src="Images/flora.jpg.jpeg" alt="Portrait photograph">
+  </section>
+
+  <h2>What is on this site</h2>
+  <ul>
+    <li><a href="about.html">About me</a> — my background, skills and what I want from this programme</li>
+    <li><a href="assignment/week10_giti.html">Git and GitHub</a> — how I manage this site with Git and SSH</li>
+    <li><a href="assignment/week01_editor.html">Code editor</a> — how I use VS Code for this project</li>
+    <li><a href="week02_website.html">Building this website</a> — how I built and published this site</li>
+    <li><a href="public_speaking.html">Public speaking</a> — my Toastmasters log</li>
+  </ul>
+
+  <figure>
+    <img src="Images/homepage-code.jpeg" alt="VS Code showing the Floraish homepage HTML" loading="lazy" decoding="async">
+    <figcaption>The homepage source open in VS Code.</figcaption>
+  </figure>
+</main>
+<footer>&copy; 2026 Floraish</footer>
+</body>
+</html>

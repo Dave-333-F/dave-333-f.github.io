@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git and GitHub | Floraish</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html"><img class="brand-leaf" src="../Images/floraish-leaf-left.png" alt=""><span>Floraish</span><img class="brand-leaf" src="../Images/floraish-leaf-right.png" alt=""></a>
+  <button class="menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-menu" onclick="const menu = document.querySelector('#site-menu'); const open = this.getAttribute('aria-expanded') !== 'true'; this.setAttribute('aria-expanded', open); menu.classList.toggle('open', open)">Menu</button>
+  <nav class="menu" id="site-menu">
+    <a href="../index.html">Home</a>
+    <a href="../about.html">About</a>
+    <a class="cur" href="week10_giti.html">Git &amp; GitHub</a>
+    <a href="week01_editor.html">Code editor</a>
+    <a href="../week02_website.html">Building this site</a>
+    <a href="../public_speaking.html">Public speaking</a>
+  </nav>
+</header>
+<main>
+  <h1>Git and GitHub</h1>
+  <p class="lede">How I use Git, GitHub and SSH to manage changes to my website.</p>
+
+  <h2>Account and repository</h2>
+  <p>My GitHub username is <code>Dave-333-F</code>, and my site repository is
+     <code>dave-333-f.github.io</code>. I use Git to track changes locally and
+     GitHub as the remote repository.</p>
+
+  <h2>Git identity and everyday commands</h2>
+  <p>Git records an author name and email on commits. The email below is an
+     example; replace it with the address associated with my GitHub account.</p>
+  <pre><code>git --version
+git config --global user.name "Flora"
+git config --global user.email "floraishimwe333@example.com"
+git remote -v</code></pre>
+  <p>For regular updates, I check the working tree, stage the changes, commit
+     them with a clear message, and push to GitHub:</p>
+  <pre><code>git status
+git add .
+git commit -m "Update website"
+git push
+git log --oneline</code></pre>
+
+  <h2>SSH authentication</h2>
+  <p>I use SSH to authenticate Git operations with GitHub. If I need to create
+     a key on a new computer, I can generate an Ed25519 key pair. The email
+     below is a placeholder for my GitHub email address.</p>
+  <pre><code>ssh-keygen -t ed25519 -C "floraishimwe333@example.com"</code></pre>
+  <p>On Windows PowerShell, this command displays the public key so it can be
+     added under GitHub Settings → SSH and GPG keys:</p>
+  <pre><code>Get-Content "$env:USERPROFILE\.ssh\id_ed25519.pub"</code></pre>
+  <p>The public key ends in <code>.pub</code>; the private key must stay on my
+     computer. I can check the SSH connection with:</p>
+  <pre><code>ssh -T git@github.com</code></pre>
+  <p>A successful connection identifies the GitHub account as
+     <code>Dave-333-F</code>. If authentication fails, I check that the
+     matching public key is registered with GitHub.</p>
+
+  <h2>Cloning the site repository</h2>
+  <p>To create a local working copy, I use the SSH repository address:</p>
+  <pre><code>git clone git@github.com:Dave-333-F/dave-333-f.github.io.git
+cd dave-333-f.github.io</code></pre>
+  <figure>
+    <img src="../Images/git-ssh-code.jpeg" alt="VS Code showing the Git and SSH section of the GitHub page" loading="lazy" decoding="async">
+    <figcaption>The Git and SSH commands documented in this page, open in VS Code.</figcaption>
+  </figure>
+
+  <h2>References</h2>
+  <ul>
+    <li><a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh">GitHub Docs – Connecting with SSH</a></li>
+    <li><a href="https://git-scm.com/docs">Git command reference</a></li>
+  </ul>
+</main>
+<footer>&copy; 2026 Floraish</footer>
+</body>
+</html>
